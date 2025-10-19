@@ -1,0 +1,163 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Arial", sans-serif;
+  line-height: 1.6;
+  scroll-behavior: smooth;
+  background: #001C45;
+}
+
+header {
+  position: fixed;
+  width: 100%;
+  top: 0;
+  right: -65rem;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  z-index: 1000;
+}
+
+header h3 {
+  font-size: 2rem;
+}
+
+header nav a {
+  color:#FFFF;
+  text-decoration: none;
+  margin-left: 2rem;
+  padding: 8px 5px;
+  transition: background 0.5s, color 0.5s;
+  border-radius: 8px;
+  font-size: 18px;
+}
+
+header nav a:hover,
+header nav a.active {
+  background: #ffffff66;
+  color: #FFD352;
+}
+
+.section {
+  min-height: 100vh;
+  text-align: center;
+}
+
+.section h2 {
+  font-size: 2.5rem;
+  font-family:'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  margin-bottom: 1rem;
+  color: #FFD352;
+}
+
+h2 {
+  color: #fff;
+}
+
+.title h2 {
+  font-size: 4.5rem;
+  font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+  color: #ffffff;
+}
+
+.home {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: url("https://res.cloudinary.com/dvy90vlsv/image/upload/v1760882698/bg_rq5zdj.jpg") center/cover no-repeat;
+  color: white;
+  font-family: "Poppins", sans-serif;
+  text-align: center;
+  margin-bottom: 100px;
+}
+
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 50px;
+  margin: 50px auto;
+  max-width: 1600px;
+  justify-items: center;
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s, box-shadow 0.3s;
+  object-fit: contain;
+}
+
+.contact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 50px;
+  margin: 50px auto;
+  max-width: 1600px;
+  justify-items: center;
+}
+
+.contact img {
+  width: auto;
+  height: auto;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+.gallery img:hover {
+  transform: scale(1.1); /* ซูมเข้า 10% เมื่อ hover */
+}
+
+
+#contact p {
+  font-size: 1.2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  header nav {
+    margin-top: 10px;
+  }
+}
+
+/* ============ Member Grid ============ */
+#memberGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* ✅ แถวละ 4 */
+  gap: 2rem;
+  justify-items: center;
+  align-items: start;
+  padding: 1rem;
+}
+
+/* Responsive ปรับอัตโนมัติ */
+@media (max-width: 1024px) {
+  #memberGrid {
+    grid-template-columns: repeat(3, 1fr); /* Tablet: แถวละ 3 */
+  }
+}
+
+@media (max-width: 768px) {
+  #memberGrid {
+    grid-template-columns: repeat(1, 1fr); /* มือถือแนวนอน: แถวละ 2 */
+  }
+}
+
+@media (max-width: 480px) {
+  #memberGrid {
+    grid-template-columns: repeat(1, 1fr); /* มือถือแนวตั้ง: แถวละ 1 */
+  }
+}
